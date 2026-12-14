@@ -3,7 +3,7 @@
 Aplicação Full-Stack desenvolvida para a Avaliação Final da disciplina de **Desenvolvimento Web** (UNEMAT — Campus Sinop).
 
 ## Integrante
-- **[Preencher com seu nome completo]**
+- **Caio Felipe Gomes Lopes**
 
 ## Descrição do sistema
 A **Agenda de Estudos** permite organizar tarefas acadêmicas por matéria, status (`pendente`, `em_andamento`, `concluida`) e data limite. A listagem é pública com busca e ordenação, enquanto a criação, edição e exclusão exigem autenticação com Google e ficam vinculadas ao usuário autenticado.
