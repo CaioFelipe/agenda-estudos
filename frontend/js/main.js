@@ -329,16 +329,14 @@ const atualizarInterfaceSessao = (usuario) => {
 };
 
 elementos.btnLoginGoogle.addEventListener('click', async () => {
-  if (!firebaseConfigurado) {
-    exibirAlerta(
-      'Configure suas credenciais em frontend/js/firebase-config.js para ativar o login com Google.',
-      'info'
-    );
-    return;
-  }
-
   try {
     await entrarComGoogle();
+    if (!firebaseConfigurado) {
+      exibirAlerta(
+        'Modo demonstração: login fictício ativado. Para usar Google Auth real, preencha frontend/js/firebase-config.js.',
+        'info'
+      );
+    }
   } catch (erro) {
     exibirAlerta(erro.message || 'Não foi possível concluir o login com Google.', 'danger');
   }

@@ -1,7 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import admin from 'firebase-admin';
-import db from '../db/mysql.js';
+import db, { ehModoMock } from '../db/mysql.js';
+
+const USUARIO_DEMO = {
+  id: 1,
+  uid: 'demo-uid-001',
+  nome: 'Estudante Exemplo',
+  email: 'estudante@unemat.br',
+};
 
 let firebaseInicializado = false;
 
@@ -58,6 +65,11 @@ export const exigirLogin = async (req, res, next) => {
 
   if (tipo !== 'Bearer' || !token) {
     return res.status(401).json({ erro: 'Token não informado.' });
+  }
+
+  if (ehModoMock() && token === 'mock-token-demo') {
+    req.usuario = USUARIO_DEMO;
+    return next();
   }
 
   if (!inicializarFirebaseAdmin()) {

@@ -6,7 +6,9 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
+    "dev:mock": "nodemon server.js --mock",
     "start": "node server.js",
+    "start:mock": "node server.js --mock",
     "test": "node --test tests/api.test.js"
   },
   "dependencies": {
